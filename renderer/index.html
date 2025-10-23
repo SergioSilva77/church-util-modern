@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Church Util</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="header-primary">
+          <div class="title-group">
+            <h1>Church Util</h1>
+            <p class="subtitle">Plano de aes do sonoplasta</p>
+          </div>
+            <textarea id="provai_e_vede">
+
+        </textarea>
+          <div class="day-selector">
+            <label for="daySelect">Dia</label>
+            <div class="day-selector-controls">
+              <select id="daySelect" class="day-select"></select>
+              <button id="openCreateDay" class="ghost-button small">Novo dia</button>
+              <button id="editDay" class="ghost-button small">Renomear</button>
+              <button id="deleteDay" class="ghost-button small danger">Excluir</button>
+            </div>
+          </div>
+        </div>
+        <button id="goToForm" class="primary-button">Cadastrar ao</button>
+      </header>
+
+      <section id="dayFormContainer" class="view compact hidden">
+        <header class="day-form-header">
+          <h2 id="dayFormTitle">Novo dia</h2>
+        </header>
+        <form id="dayForm" class="day-form" autocomplete="off">
+          <div>
+            <label for="dayName">Nome do dia</label>
+            <input
+              id="dayName"
+              type="text"
+              name="dayName"
+              placeholder="Ex.: Sbado, Domingo, Culto Jovem"
+              maxlength="60"
+              required
+            />
+          </div>
+          <div class="day-form-actions">
+            <button type="button" id="cancelCreateDay" class="ghost-button">Cancelar</button>
+            <button type="submit" class="primary-button small submit-day-button">Salvar dia</button>
+          </div>
+        </form>
+        <div id="dayFormFeedback" class="status-message hidden"></div>
+      </section>
+
+      <div id="listFeedback" class="status-message hidden"></div>
+
+      <section id="listView" class="view">
+        <header class="day-summary">
+          <h2 id="currentDayName">Aes</h2>
+          <p id="currentDayMeta" class="day-meta"></p>
+        </header>
+        <div id="actionsList" class="actions-list"></div>
+        <div id="emptyState" class="empty-state">
+          Nenhuma ao cadastrada ainda. Clique em "Cadastrar ao" para comear.
+        </div>
+      </section>
+
+      <section id="formView" class="view hidden">
+        <button id="goToList" class="ghost-button back-button">&larr; Voltar</button>
+        <h2 id="formTitle">Nova ao</h2>
+        <p id="formDayHint" class="form-day-hint"></p>
+        <form id="actionForm" autocomplete="off">
+          <label for="actionCategory">Categoria</label>
+          <select id="actionCategory" name="category" class="category-select">
+            <option value="general">Sem categoria especfica</option>
+            <option value="provai_vede">Provai e Vede</option>
+            <option value="informativo">Informativo</option>
+          </select>
+
+          <div id="categoryPanel" class="category-panel hidden">
+            <header class="category-panel__header">
+              <div>
+                <h3 id="categoryPanelTitle">Provai e Vede</h3>
+                <p id="categoryPanelSubtitle" class="category-panel__subtitle"></p>
+              </div>
+              <div class="category-panel__actions">
+                <button type="button" id="refreshCategory" class="ghost-button small">
+                  Atualizar lista
+                </button>
+              </div>
+            </header>
+
+            <div id="categoryPanelFeedback" class="status-message hidden"></div>
+
+            <div id="categoryPanelList" class="category-panel__list"></div>
+          </div>
+
+          <label for="actionTitle">Ttulo da ao</label>
+          <input
+            id="actionTitle"
+            type="text"
+            name="title"
+            placeholder="Ex.: Abrir Provai e Vede"
+            maxlength="120"
+            required
+          />
+
+          <div class="file-picker">
+            <div class="file-info">
+              <span class="file-label">Arquivo selecionado:</span>
+              <span id="selectedFile" class="file-path">Nenhum arquivo</span>
+            </div>
+            <div class="file-actions">
+              <button type="button" id="chooseFile" class="ghost-button">Escolher arquivo</button>
+              <button type="button" id="clearFile" class="ghost-button danger subtle">
+                Remover arquivo
+              </button>
+            </div>
+          </div>
+
+          <div id="formFeedback" class="status-message hidden"></div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-button submit-button">Cadastrar</button>
+          </div>
+        </form>
+
+      
+      </section>
+    </div>
+
+    <aside class="quick-actions">
+      <button id="openRaffle" class="quick-action-button">Sorteio</button>
+      <button id="openTimer" class="quick-action-button">Cronometro</button>
+      <button id="openBlackout" class="quick-action-button danger">Tela Preta</button>
+    </aside>
+
+    <div id="quickModal" class="modal hidden" aria-hidden="true">
+      <div class="modal__dialog">
+        <header class="modal__header">
+          <h2 id="modalTitle">Acao rapida</h2>
+          <button id="closeModal" class="ghost-button small">Fechar</button>
+        </header>
+        <div id="modalContent" class="modal__content"></div>
+      </div>
+    </div>
+    <script src="renderer.js"></script>
+  </body>
+</html>
+
+
